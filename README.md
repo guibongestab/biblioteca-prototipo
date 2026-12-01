@@ -10,4 +10,4 @@ Protótipo navegável de uma plataforma de streaming de livros (disciplina de In
 Abra o `index.html` no navegador. Para entrar, use qualquer e-mail válido e a senha `123456`.
 
 ## Demonstração online
-https://SEU-USUARIO.github.io/biblioteca-prototipo/
+https://guibongestab.github.io/biblioteca-prototipo/
