@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca – Conhecimento que transforma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g1:#203D32;--g2:#315B49;--gold:#C5A45E;--sand:#E9DFC9;--cream:#F5F0E6;
+--bg:#F5F0E6;--surf:#FFFDF8;--line:#D8CCB1;--tx:#203D32;--mut:#4B6759;--err:#9B2C2C;--ok:#2F6B4B;--hero:#203D32}
+[data-theme=escuro]{--bg:#203D32;--surf:#2A4B3C;--line:#4A7461;--tx:#F5F0E6;--mut:#D3DCCD;--err:#F3B8AC;--ok:#BFE3CC;--hero:#315B49}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 1rem/1.5 "Nunito Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Lora,Georgia,serif;margin:0;line-height:1.25}
+h2{font-size:1.3rem;margin:1.6rem 0 .6rem}h3{font-size:1.05rem}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{background:var(--gold);color:#203D32;border:2px solid var(--gold);border-radius:12px;padding:.6rem 1.2rem;font-weight:700;cursor:pointer;min-height:44px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sec{background:transparent;color:var(--tx)}
+.btn.danger{background:transparent;border-color:var(--err);color:var(--err)}
+.link{background:none;border:0;text-decoration:underline;cursor:pointer;padding:.5rem;min-height:44px}
+input,textarea,select{width:100%;padding:.7rem .8rem;border:2px solid var(--line);border-radius:10px;background:var(--surf)}
+label{display:block;font-weight:600;margin:.9rem 0 .25rem}
+.mut{color:var(--mut);font-size:.9rem}.err{color:var(--err);font-size:.9rem;min-height:1.3em;margin:.3rem 0 0}.ok{color:var(--ok)}
+.hero{background:var(--hero);color:#F5F0E6;border-radius:20px;padding:1.4rem}
+.hero p{margin:.3rem 0 0}
+.wrap{max-width:420px;margin:0 auto;padding:1.2rem}
+.acts{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+header{background:#203D32;color:#F5F0E6;display:flex;align-items:center;justify-content:space-between;padding:.7rem 1rem;position:sticky;top:0;z-index:5}
+header b{font:700 1.3rem Lora,serif}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#203D32;padding:.4rem;gap:.3rem;z-index:6}
+nav button{flex:1;background:none;border:0;color:#F5F0E6;padding:.6rem;border-radius:10px;min-height:48px;font-weight:600;cursor:pointer}
+nav button[aria-current=page]{background:#C5A45E;color:#203D32}
+@media(min-width:720px){nav{position:static;background:none;padding:0}nav button{flex:none;padding:.5rem 1.1rem}}
+main.app{max-width:980px;margin:0 auto;padding:1rem 1rem 6rem}
+.row{display:flex;gap:1rem;overflow-x:auto;padding:.3rem .2rem .8rem}
+.cw{position:relative;flex:0 0 140px}
+.card{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer}
+.card strong{display:block;margin-top:.5rem;line-height:1.25}
+.cover{aspect-ratio:2/3;border-radius:8px 12px 12px 8px;background:var(--c);display:flex;align-items:flex-end;padding:.6rem;color:#F5F0E6;font:700 .95rem/1.2 Lora,serif;box-shadow:inset 6px 0 0 rgba(0,0,0,.2);border-bottom:6px solid #C5A45E}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:.4rem}.bar i{display:block;height:100%;background:var(--gold);border-radius:3px}
+.dis{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(245,240,230,.92);color:#203D32;cursor:pointer;font-weight:700}
+.item{display:flex;gap:1rem;align-items:center;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:.8rem;margin:.6rem 0}
+.item .cover{width:52px;flex:none;font-size:0;padding:0}.item>div{flex:1}
+.hl{background:var(--sand);color:#203D32;border-left:8px solid var(--gold);border-radius:14px;padding:1rem;display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:1.1rem;margin:1rem 0}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:2px solid var(--line);background:none;border-radius:999px;padding:.4rem 1rem;cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:var(--g2);border-color:var(--g2);color:#F5F0E6}
+.stars{display:flex;gap:.2rem}.stars button{background:none;border:0;font-size:2rem;color:var(--line);cursor:pointer;min-width:44px;min-height:44px}.stars button.on{color:#C5A45E}
+.sty{color:#C5A45E;letter-spacing:2px}
+dialog{border:0;border-radius:18px;padding:1.4rem;width:min(460px,92vw);background:var(--bg);color:var(--tx)}
+dialog::backdrop{background:rgba(10,25,19,.65)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:5.2rem;background:#203D32;color:#F5F0E6;border:2px solid #C5A45E;padding:.6rem 1rem;border-radius:12px;display:none;gap:1rem;align-items:center;z-index:30;max-width:92vw}
+#toast.show{display:flex}#toast button{background:none;border:0;color:#C5A45E;font-weight:700;text-decoration:underline;cursor:pointer;min-height:40px}
+@media(min-width:720px){#toast{bottom:1.5rem}}
+.str{height:8px;border-radius:4px;background:var(--line);margin-top:.4rem}.str i{display:block;height:100%;border-radius:4px;background:var(--gold);transition:width .2s}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- TELA 1: LOGIN (RF01–RF04) -->
+<main id="login" class="wrap">
+  <div class="hero"><h1>Biblioteca</h1><p>Conhecimento que transforma.</p></div>
+  <label for="em">E-mail</label>
+  <input id="em" type="email" autocomplete="username" placeholder="voce@exemplo.com">
+  <label for="pw">Senha</label>
+  <input id="pw" type="password" autocomplete="current-password">
+  <p class="err" id="lerr" role="alert"></p>
+  <button class="btn" style="width:100%" id="bl" data-act="login">Entrar</button>
+  <div class="acts" style="justify-content:space-between">
+    <button class="link" data-act="signup">Criar conta</button>
+    <button class="link" data-act="forgot">Esqueci a senha</button>
+  </div>
+  <p class="mut">Protótipo: use qualquer e-mail válido e a senha <b>123456</b>.</p>
+</main>
+
+<!-- APP: TELAS 2, 3 e 4 -->
+<div id="app" hidden>
+  <header>
+    <b>Biblioteca</b>
+    <nav aria-label="Principal">
+      <button data-act="nav" data-t="inicio" aria-current="page">Início</button>
+      <button data-act="nav" data-t="avaliacoes">Avaliações</button>
+      <button data-act="nav" data-t="perfil">Perfil</button>
+    </nav>
+  </header>
+  <main class="app">
+    <section id="inicio"></section>
+    <section id="avaliacoes" hidden></section>
+    <section id="perfil" hidden></section>
+  </main>
+</div>
+
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const B=[
+{id:1,t:"Dom Casmurro",a:"Machado de Assis",c:"#315B49",v:4.7,n:1280,s:"Bentinho revive a juventude e tenta resolver a dúvida sobre Capitu."},
+{id:2,t:"Memórias Póstumas de Brás Cubas",a:"Machado de Assis",c:"#5A4A2E",v:4.8,n:1530,s:"Um defunto autor narra a própria vida com ironia e humor ácido."},
+{id:3,t:"O Cortiço",a:"Aluísio Azevedo",c:"#6B3F35",v:4.4,n:860,s:"A vida de uma comunidade num cortiço do Rio de Janeiro do século XIX."},
+{id:4,t:"Iracema",a:"José de Alencar",c:"#2F4858",v:4.2,n:540,s:"Lenda do Ceará sobre o encontro entre uma indígena e um colonizador."},
+{id:5,t:"Senhora",a:"José de Alencar",c:"#3D4F3A",v:4.3,n:610,s:"Aurélia compra o marido num casamento de aparências e interesses."},
+{id:6,t:"O Guarani",a:"José de Alencar",c:"#203D32",v:4.1,n:480,s:"Aventura romântica entre Peri e Ceci no Brasil colonial."},
+{id:7,t:"Quincas Borba",a:"Machado de Assis",c:"#4A3B52",v:4.3,n:390,s:"Rubião herda uma fortuna e uma filosofia: o Humanitismo."},
+{id:8,t:"A Moreninha",a:"Joaquim M. de Macedo",c:"#315B49",v:4.0,n:350,s:"Romance leve sobre uma aposta de verão numa ilha."}];
+const S={name:"Maria Souza",email:"maria@exemplo.com",reading:[{id:1,p:62},{id:3,p:25}],dis:[],toRate:5,
+ my:[{id:2,v:5,c:"Um clássico que envelheceu muito bem.",d:"12/11/2026"}],sub:true,
+ genres:["Romance","Clássicos"],fs:0};
+const bk=id=>B.find(b=>b.id==id),fmt=n=>n.toLocaleString("pt-BR"),stars=v=>"★".repeat(v)+"☆".repeat(5-v);
+const cover=b=>`<div class="cover" style="--c:${b.c}">${b.t}</div>`;
+const card=(b,p,x)=>`<div class="cw"><button class="card" data-act="open" data-id="${b.id}">${cover(b)}<strong>${b.t}</strong><span class="mut">${b.a}</span>${p!=null?`<div class="bar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso"><i style="width:${p}%"></i></div><span class="mut">${p}% lido</span>`:""}</button>${x?`<button class="dis" data-act="dis" data-id="${b.id}" aria-label="Remover ${b.t} de Continuar lendo">✕</button>`:""}</div>`;
+
+/* Feedback: toast com desfazer (R3, R6) */
+let tt;function toast(m,undo){const t=$("#toast");t.innerHTML=`<span>${m}</span>`+(undo?`<button id="und">Desfazer</button>`:"");t.classList.add("show");
+ if(undo)$("#und").onclick=()=>{undo();t.classList.remove("show")};clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),6000)}
+const dlg=h=>{const d=$("#dlg");d.innerHTML=h;if(!d.open)d.showModal()},closeD=()=>$("#dlg").close();
+
+/* Telas */
+function home(){
+ const r=S.reading.filter(x=>!S.dis.includes(x.id));
+ $("#inicio").innerHTML=`<div class="hero"><h1>Boa noite, ${S.name.split(" ")[0]}</h1><p>Conhecimento que transforma.</p></div>
+ <h2>Continuar lendo</h2>${r.length?`<div class="row">${r.map(x=>card(bk(x.id),x.p,1)).join("")}</div>`:`<p class="mut">Nada em andamento. Escolha um livro em “Sugestões” para começar.</p>`}
+ <h2>Recomendados para você</h2><div class="row">${[2,7,4,6].map(i=>card(bk(i))).join("")}</div>
+ <h2>Sugestões</h2><div class="row">${[8,5,1,3].map(i=>card(bk(i))).join("")}</div>`}
+function aval(){
+ const h=S.toRate?`<div class="hl"><div><strong>Avalie “${bk(S.toRate).t}”</strong><br><span class="mut" style="color:#315B49">Você terminou este livro. Conte o que achou.</span></div><div class="acts" style="margin:0"><button class="btn" data-act="rate" data-id="${S.toRate}">Avaliar</button><button class="btn sec" style="color:#203D32" data-act="skip">Agora não</button></div></div>`:"";
+ const top=[...B].sort((a,b)=>b.v-a.v).slice(0,4).map(b=>`<div class="item">${cover(b)}<div><h3>${b.t}</h3><span class="mut">${b.a}</span><br><span class="sty">★</span> <b>${b.v.toFixed(1).replace(".",",")}</b> <span class="mut">· ${fmt(b.n)} avaliações</span></div></div>`).join("");
+ const my=S.my.length?S.my.map(m=>`<div class="item">${cover(bk(m.id))}<div><h3>${bk(m.id).t}</h3><span class="sty" aria-label="${m.v} de 5 estrelas">${stars(m.v)}</span> <span class="mut">${m.d}</span><p style="margin:.2rem 0">${m.c||"<i class='mut'>Sem comentário</i>"}</p><div class="acts" style="margin:0"><button class="btn sec" data-act="rate" data-id="${m.id}">Editar</button><button class="btn danger" data-act="delr" data-id="${m.id}">Excluir</button></div></div></div>`).join(""):`<p class="mut">Você ainda não avaliou nenhum livro. Termine uma leitura para avaliar.</p>`;
+ $("#avaliacoes").innerHTML=`<h2 style="margin-top:.5rem">Avaliações</h2>${h}<h2>Mais bem avaliados</h2>${top}<h2>Minhas avaliações</h2>${my}`}
+function perfil(){
+ const G=["Romance","Clássicos","Poesia","História","Ciência","Autoajuda"];
+ $("#perfil").innerHTML=`<h2 style="margin-top:.5rem">Perfil</h2>
+ <div class="panel"><h3>Dados básicos</h3><label for="pn">Nome</label><input id="pn" value="${S.name}"><label for="pe">E-mail</label><input id="pe" type="email" value="${S.email}">
+  <div class="acts"><button class="btn" data-act="saveP">Salvar alterações</button><button class="btn sec" data-act="pass">Alterar senha</button></div></div>
+ <div class="panel"><h3>Assinatura</h3><p>${S.sub?"Plano mensal · <b class='ok'>ativo</b>":"<b style='color:var(--err)'>Cancelada</b> · acesso à leitura até 28/12/2026"}</p>
+  <button class="btn ${S.sub?"sec":""}" data-act="${S.sub?"cancel":"react"}">${S.sub?"Cancelar assinatura":"Reativar assinatura"}</button></div>
+ <div class="panel"><h3>Preferências</h3><p class="mut">As mudanças valem na hora.</p>
+  <div class="chips" role="group" aria-label="Gêneros favoritos">${G.map(g=>`<button class="chip" aria-pressed="${S.genres.includes(g)}" data-act="gen" data-g="${g}">${g}</button>`).join("")}</div>
+  <label for="th">Tema</label><select id="th" data-act="theme"><option value="claro">Claro</option><option value="escuro" ${document.documentElement.dataset.theme=="escuro"?"selected":""}>Escuro</option></select>
+  <label>Tamanho da fonte</label><div class="acts" style="margin-top:0">${["Normal","Grande","Maior"].map((n,i)=>`<button class="chip" aria-pressed="${S.fs==i}" data-act="fs" data-i="${i}">${n}</button>`).join("")}</div>
+  <div class="acts"><button class="btn sec" data-act="reset">Restaurar padrão</button></div></div>
+ <div class="panel"><h3>Conta</h3><div class="acts"><button class="btn sec" data-act="logout">Sair da conta</button><button class="btn danger" data-act="del1">Excluir conta</button></div></div>`}
+function applyFs(){document.documentElement.style.fontSize=["100%","112%","125%"][S.fs]}
+function show(t){["inicio","avaliacoes","perfil"].forEach(k=>$("#"+k).hidden=k!=t);$$("nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.t==t?"page":"false"));scrollTo(0,0)}
+function enter(){$("#login").hidden=true;$("#app").hidden=false;home();aval();perfil();show("inicio")}
+const pwScore=p=>[p.length>=8,/[A-Z]/.test(p),/\d/.test(p),/[^A-Za-z0-9]/.test(p)].filter(Boolean).length;
+
+/* Diálogos */
+const A={
+login(){const e=$("#em").value.trim(),p=$("#pw").value,m=$("#lerr");
+ if(!/^\S+@\S+\.\S+$/.test(e)){m.textContent="Digite um e-mail válido, como voce@exemplo.com.";return}
+ if(p!=="123456"){m.textContent="Senha incorreta. Confira e tente de novo ou toque em “Esqueci a senha”. Seu e-mail foi mantido.";return}
+ m.textContent="";const b=$("#bl");b.textContent="Entrando…";b.disabled=true;setTimeout(()=>{b.textContent="Entrar";b.disabled=false;enter();toast("Bem-vindo(a) de volta!")},600)},
+signup(){dlg(`<h2>Criar conta</h2><label for="sn">Nome</label><input id="sn"><label for="se">E-mail</label><input id="se" type="email"><label for="sp">Senha</label><input id="sp" type="password">
+ <p class="mut" id="sh">Preencha nome, e-mail válido e senha com 6 ou mais caracteres.</p><div class="acts"><button class="btn" id="sb" data-act="signok" disabled>Criar conta</button><button class="btn sec" data-act="close">Cancelar</button></div>`);
+ const chk=()=>{const a=$("#sn").value.trim().length>1,b=/^\S+@\S+\.\S+$/.test($("#se").value),c=$("#sp").value.length>=6;
+  $("#sh").innerHTML=`<span class="${a?"ok":""}">${a?"✓":"•"} Nome</span> · <span class="${b?"ok":""}">${b?"✓":"•"} E-mail válido</span> · <span class="${c?"ok":""}">${c?"✓":"•"} Senha com 6+ caracteres</span>`;$("#sb").disabled=!(a&&b&&c)};
+ $$("#dlg input").forEach(i=>i.oninput=chk)},
+signok(){S.name=$("#sn").value.trim();S.email=$("#se").value.trim();closeD();enter();toast("Conta criada! Bem-vindo(a), "+S.name.split(" ")[0]+".")},
+forgot(){dlg(`<h2>Recuperar senha</h2><p class="mut">Enviaremos um link para o e-mail cadastrado.</p><label for="fe">E-mail</label><input id="fe" type="email" value="${$("#em").value}"><p class="err" id="fer" role="alert"></p>
+ <div class="acts"><button class="btn" data-act="fsend">Enviar link</button><button class="btn sec" data-act="close">Cancelar</button></div>`)},
+fsend(){const e=$("#fe").value.trim();if(!/^\S+@\S+\.\S+$/.test(e)){$("#fer").textContent="Digite um e-mail válido para receber o link.";return}
+ dlg(`<h2>Link enviado</h2><p>Enviamos o link para <b>${e}</b>. Abra o e-mail e defina sua nova senha.</p><label for="np">Nova senha</label><input id="np" type="password"><div class="acts"><button class="btn" data-act="fsave">Salvar nova senha</button><button class="btn sec" data-act="close">Fechar</button></div>`)},
+fsave(){if($("#np").value.length<6)return toast("A nova senha precisa ter 6 ou mais caracteres.");closeD();toast("Senha redefinida. Já pode entrar.")},
+close:closeD,
+nav(t){show(t.dataset.t)},
+open(t){const b=bk(t.dataset.id);dlg(`<div style="display:flex;gap:1rem"><div style="width:90px;flex:none">${cover(b)}</div><div><h2 style="margin:0">${b.t}</h2><p class="mut" style="margin:.2rem 0">${b.a}</p><span class="sty">★</span> <b>${b.v.toFixed(1).replace(".",",")}</b> <span class="mut">(${fmt(b.n)})</span></div></div><p>${b.s}</p>
+ <div class="acts"><button class="btn" data-act="read" data-id="${b.id}">Ler</button><button class="btn sec" data-act="close">Fechar</button></div>`)},
+read(t){const b=bk(t.dataset.id);if(!S.sub){dlg(`<h2>Assinatura cancelada</h2><p>Você mantém perfil e histórico, mas não pode ler livros. Reative em Perfil para continuar.</p><div class="acts"><button class="btn" data-act="close">Entendi</button></div>`);return}
+ if(!S.reading.some(x=>x.id==b.id))S.reading.push({id:b.id,p:0});closeD();home();toast(`Abrindo “${b.t}”. Seu progresso é salvo sozinho.`)},
+dis(t){const id=+t.dataset.id;S.dis.push(id);home();toast("Livro removido de Continuar lendo.",()=>{S.dis=S.dis.filter(x=>x!=id);home()})},
+skip(){S.toRate=null;aval();toast("Ok. Você pode avaliar depois em Minhas avaliações.")},
+rate(t){const id=+t.dataset.id,b=bk(id),ex=S.my.find(m=>m.id==id);let v=ex?ex.v:0;
+ dlg(`<h2>${ex?"Editar":"Avaliar"} “${b.t}”</h2><p class="mut" style="margin:.3rem 0">Escolha de 1 a 5 estrelas.</p><div class="stars" id="st" role="group" aria-label="Nota">${[1,2,3,4,5].map(i=>`<button data-v="${i}" aria-label="${i} estrela${i>1?"s":""}">★</button>`).join("")}</div>
+ <label for="cm">Comentário (opcional)</label><textarea id="cm" rows="3">${ex?ex.c:""}</textarea><div class="acts"><button class="btn" id="rs" disabled>Enviar avaliação</button><button class="btn sec" data-act="close">Cancelar</button></div>`);
+ const paint=()=>{$$("#st button").forEach(x=>x.classList.toggle("on",+x.dataset.v<=v));$("#rs").disabled=!v};paint();
+ $$("#st button").forEach(x=>x.onclick=()=>{v=+x.dataset.v;paint()});
+ $("#rs").onclick=()=>{const r={id,v,c:$("#cm").value.trim(),d:new Date().toLocaleDateString("pt-BR")};S.my=S.my.filter(m=>m.id!=id);S.my.unshift(r);if(S.toRate==id)S.toRate=null;closeD();aval();toast("Avaliação enviada.")}},
+delr(t){const id=+t.dataset.id;dlg(`<h2>Excluir avaliação?</h2><p>Sua avaliação de “${bk(id).t}” será removida. Você poderá desfazer logo depois.</p><div class="acts"><button class="btn danger" id="dx">Excluir avaliação</button><button class="btn" data-act="close">Manter</button></div>`);
+ $("#dx").onclick=()=>{const old=S.my.find(m=>m.id==id);S.my=S.my.filter(m=>m.id!=id);closeD();aval();toast("Avaliação excluída.",()=>{S.my.unshift(old);aval()})}},
+saveP(){const n=$("#pn").value.trim(),e=$("#pe").value.trim();if(!n||!/^\S+@\S+\.\S+$/.test(e))return toast("Confira o nome e o e-mail antes de salvar.");S.name=n;S.email=e;home();toast("Alterações salvas.")},
+pass(){dlg(`<h2>Alterar senha</h2><label for="p0">Senha atual</label><input id="p0" type="password"><label for="p1">Nova senha</label><input id="p1" type="password"><div class="str"><i id="sf" style="width:0"></i></div><p class="mut" id="sl">Use 8+ caracteres, maiúscula, número e símbolo.</p>
+ <div class="acts"><button class="btn" data-act="passok">Salvar senha</button><button class="btn sec" data-act="close">Cancelar</button></div>`);
+ $("#p1").oninput=e=>{const s=pwScore(e.target.value);$("#sf").style.width=s*25+"%";$("#sl").textContent="Força: "+["muito fraca","fraca","média","boa","forte"][s]}},
+passok(){if(!$("#p0").value)return toast("Digite a senha atual para continuar.");if(pwScore($("#p1").value)<2)return toast("Escolha uma senha mais forte.");closeD();toast("Senha alterada.")},
+cancel(){dlg(`<h2>Cancelar assinatura?</h2><p>Seu acesso à leitura continua até <b>28/12/2026</b>. Depois disso, você mantém perfil e histórico, mas não lê os livros.</p><div class="acts"><button class="btn" data-act="close">Manter assinatura</button><button class="btn danger" data-act="cancelok">Cancelar assinatura</button></div>`)},
+cancelok(){S.sub=false;closeD();perfil();toast("Assinatura cancelada. Acesso até 28/12/2026.")},
+react(){S.sub=true;perfil();toast("Assinatura reativada.")},
+gen(t){const g=t.dataset.g;S.genres=S.genres.includes(g)?S.genres.filter(x=>x!=g):[...S.genres,g];perfil();toast("Preferências atualizadas.")},
+theme(t){document.documentElement.dataset.theme=t.value},
+fs(t){S.fs=+t.dataset.i;applyFs();perfil()},
+reset(){S.genres=["Romance","Clássicos"];S.fs=0;document.documentElement.dataset.theme="claro";applyFs();perfil();toast("Preferências restauradas.")},
+logout(){$("#app").hidden=true;$("#login").hidden=false;$("#pw").value="";toast("Você saiu da conta.")},
+del1(){dlg(`<h2>Excluir conta?</h2><p>Você vai perder seu histórico de leitura, suas avaliações e suas preferências. Essa ação não pode ser desfeita.</p><div class="acts"><button class="btn" data-act="close">Manter minha conta</button><button class="btn danger" data-act="del2">Continuar</button></div>`)},
+del2(){dlg(`<h2>Confirme com sua senha</h2><label for="dp">Senha atual</label><input id="dp" type="password"><div class="acts"><button class="btn danger" data-act="delok">Excluir definitivamente</button><button class="btn" data-act="close">Cancelar</button></div>`)},
+delok(){if(!$("#dp").value)return toast("Digite a senha atual para excluir a conta.");closeD();A.logout();toast("Conta excluída.")}};
+document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(t&&t.tagName!="SELECT"&&A[t.dataset.act])A[t.dataset.act](t)});
+document.addEventListener("change",e=>{if(e.target.dataset.act=="theme")A.theme(e.target)});
+document.addEventListener("keydown",e=>{if(e.key=="Enter"&&!$("#login").hidden&&!$("#dlg").open)A.login()});
+</script>
+</body>
+</html>
